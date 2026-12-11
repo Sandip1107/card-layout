@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, #3a124d 0%, #160a2c 50%, #090514 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Main container holds the full-width header + 4x2 card grid */
+main {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem;
+}
+
+/* Header spans all 4 columns */
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header #text h1 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+header #button button {
+  background: transparent;
+  border: none;
+  color: #d1c4e9;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+header #button button:hover {
+  color: #ffffff;
+}
+
+/* Card container */
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Artwork image frame */
+.card #image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+.card #image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Title + Likes row */
+.card #text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.2rem;
+}
+
+.card #h {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #f3e5f5;
+}
+
+.card #like {
+  font-size: 0.8rem;
+  color: #d1c4e9;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.card #like i {
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+/* Place Bid pill button */
+.card #button1 button {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid #8e54e9;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.card #button1 button:hover {
+  background: #8e54e9;
+  border-color: #8e54e9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
